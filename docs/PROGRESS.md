@@ -1,12 +1,13 @@
 # 울림 스튜디오 — 진행 기록
 
 ## 현재 상태 (2026-12-24)
-- 기능 폭은 넓다(README). 지금은 기능을 더하지 않고 기반을 다지는 중이다: [ROADMAP](ROADMAP.md) 단계 0. 0-A 문서와 0-B 저장소 분리는 끝났고, 0-C 자동 점검은 틀(0-10, PR [#1](https://github.com/jinnsei99/ullim/pull/1))과 점검 1 파일 목록(0-11, PR [#2](https://github.com/jinnsei99/ullim/pull/2)), 점검 2 JS 문법(0-12, PR [#4](https://github.com/jinnsei99/ullim/pull/4)), 점검 3 앱 열기(0-13, PR [#5](https://github.com/jinnsei99/ullim/pull/5)), 점검 4 예전 프로젝트 열기(0-14, PR [#7](https://github.com/jinnsei99/ullim/pull/7))까지 `main`에 머지됐고 `main` 푸시 점검 · 배포가 초록이다. 0-15 준비로 13 · 14의 크롬 부분을 `.github/check/lib/browser.mjs`로 모았다(PR [#9](https://github.com/jinnsei99/ullim/pull/9), 머지됨). 점검 5 장르 템플릿(0-15, PR [#11](https://github.com/jinnsei99/ullim/pull/11))도 머지됐다(`main` 푸시 점검 · 배포 초록). 이것으로 0-C 자동 점검 다섯 개가 다 만들어졌다. 배포 워크플로의 액션도 Node 24용으로 올렸다(PR [#13](https://github.com/jinnsei99/ullim/pull/13), 머지됨, Node 20 경고 없음). 0-D는 0-16 화면 조합 자동 촬영(PR [#15](https://github.com/jinnsei99/ullim/pull/15)), 0-17 밝은 화면 촬영(PR [#17](https://github.com/jinnsei99/ullim/pull/17)), 0-18 전후 비교(PR [#18](https://github.com/jinnsei99/ullim/pull/18))까지 모두 머지됐다(`main` 8d56812 점검 · 배포 초록). 이것으로 0-D가 끝났다. 0-E는 0-19 U 이름 지도(PR [#20](https://github.com/jinnsei99/ullim/pull/20), 머지됨, `main` 7d51c24 점검 · 배포 초록)와 0-20 순서 어김(PR [#21](https://github.com/jinnsei99/ullim/pull/21), 머지됨, `main` 79b7e77 점검 · 배포 초록)이 끝났다. 0-E에 남은 것은 0-21 CSS 겹침 지도다.
+- 기능 폭은 넓다(README). 지금은 기능을 더하지 않고 기반을 다지는 중이다: [ROADMAP](ROADMAP.md) 단계 0. 0-A 문서와 0-B 저장소 분리는 끝났고, 0-C 자동 점검은 틀(0-10, PR [#1](https://github.com/jinnsei99/ullim/pull/1))과 점검 1 파일 목록(0-11, PR [#2](https://github.com/jinnsei99/ullim/pull/2)), 점검 2 JS 문법(0-12, PR [#4](https://github.com/jinnsei99/ullim/pull/4)), 점검 3 앱 열기(0-13, PR [#5](https://github.com/jinnsei99/ullim/pull/5)), 점검 4 예전 프로젝트 열기(0-14, PR [#7](https://github.com/jinnsei99/ullim/pull/7))까지 `main`에 머지됐고 `main` 푸시 점검 · 배포가 초록이다. 0-15 준비로 13 · 14의 크롬 부분을 `.github/check/lib/browser.mjs`로 모았다(PR [#9](https://github.com/jinnsei99/ullim/pull/9), 머지됨). 점검 5 장르 템플릿(0-15, PR [#11](https://github.com/jinnsei99/ullim/pull/11))도 머지됐다(`main` 푸시 점검 · 배포 초록). 이것으로 0-C 자동 점검 다섯 개가 다 만들어졌다. 배포 워크플로의 액션도 Node 24용으로 올렸다(PR [#13](https://github.com/jinnsei99/ullim/pull/13), 머지됨, Node 20 경고 없음). 0-D는 0-16 화면 조합 자동 촬영(PR [#15](https://github.com/jinnsei99/ullim/pull/15)), 0-17 밝은 화면 촬영(PR [#17](https://github.com/jinnsei99/ullim/pull/17)), 0-18 전후 비교(PR [#18](https://github.com/jinnsei99/ullim/pull/18))까지 모두 머지됐다(`main` 8d56812 점검 · 배포 초록). 이것으로 0-D가 끝났다. 0-E는 0-19 U 이름 지도(PR [#20](https://github.com/jinnsei99/ullim/pull/20), 머지됨, `main` 7d51c24 점검 · 배포 초록)와 0-20 순서 어김(PR [#21](https://github.com/jinnsei99/ullim/pull/21), 머지됨, `main` 79b7e77 점검 · 배포 초록)이 끝났다. 0-E의 마지막인 0-21 CSS 겹침 지도(PR [#22](https://github.com/jinnsei99/ullim/pull/22))가 머지를 기다린다. 머지되면 단계 0이 끝난다.
 - **U 이름 지도: [`docs/DEPS.md`](DEPS.md)에 `U.이름` 312개마다 만드는 파일 · 쓰는 파일.** 도구(`.github/check/lib/unames.mjs`)가 만들고 손으로 고치지 않는다. 점검 `19-deps.mjs`가 코드로 새로 만들어 대 보고, 다르면 빨강 + 그 실행의 Artifacts `deps-커밋-시도`에 새 DEPS.md(받아서 덮어쓰고 커밋). 표 위에 따로 볼 이름: 만드는 곳 2곳 이상 2개(`U.DEVICE_CLASSES` · `U.project`) · 0곳 0개 · 아무도 안 씀 34개(고치지 않음).
 - **순서 어김: 점검 `20-order.mjs`가 파일이 읽히는 순간 읽는 `U.이름`(맨 위 `const { … } = U` 등)마다 script 순서로 앞 파일이 만들었는지 본다.** 지금 앱은 읽는 순간 읽는 자리 269곳(이름 57개 · 파일 32개) 모두 앞 파일이 만든 뒤라 어긋난 곳 0. 빨강이면 `instruments.js 4줄: U.envOn · … (맨 위에서 꺼냄) — 만드는 파일 dsp.js(5번째)가 이 파일(4번째)보다 뒤에 있다`처럼 뜬다. 가르는 규칙은 `.github/check/lib/unames.mjs`의 `whenRead` 맨 위.
+- **CSS 겹침 지도(PR #22가 머지되면): [`docs/CSS-MAP.md`](CSS-MAP.md)에 부품마다 화면 스위치가 붙은 선택자 수.** `app.css` 선택자 1,381개 중 235개(디자인 117 · 아이패드 99 · 좁은 화면 107, 둘 이상 함께 77). 가장 많이 겹친 부품은 화면 틀 49 · 컨트롤 바 34 · 아래 칸 18. 좁은 화면 107개 중 75개는 "좁은 화면 빼고"(`:not(.narrow)`)다. 점검 `21-css-map.mjs`가 새로 만들어 대 보고, 다르면 빨강 + Artifacts `deps-커밋-시도`에 새 CSS-MAP.md. 색 · 크기 값만 바꾸면 지도는 그대로다.
 - **화면 촬영: PR마다 · 손으로 실행할 때 Actions의 '화면 촬영'이 14장(어두운 7 · 밝은 7)을 찍는다.** 받는 곳: 저장소 → Actions → 화면 촬영 → 실행 하나 → 아래 Artifacts의 `screens-커밋-시도`(zip, 로그인 필요). 그림은 `01-A-computer-1440x900-dark.png` … `07-narrow-390x844-dark.png`, 같은 이름의 `-light.png` 7장, 지문 목록 `fingerprints.txt`. 실행 화면 Annotations 칸에 `화면 촬영: 14장 (어두움 7 · 밝음 7) · 화면마다 두 번 찍어 모두 같음 · 글꼴 4종 불러옴 · 크롬 156.0.8078.79`와 그림마다 지문이 뜬다. 찍는 단계는 약 2분 20초. 찍는 법은 `.github/shots/shoot.mjs` 맨 위와 ARCHITECTURE '화면 촬영'.
 - **전후 비교: 같은 '화면 촬영' 실행이 main과 갈라진 지점의 14장도 찍어 대 본다.** Annotations에 `전후 비교: 14장 중 달라진 그림 n장 (전 커밋 → 후 커밋)`과 그림마다 `02-B-computer-1440x900-dark.png · 달라짐 · 점 2,431개 (0.19%) · 색 차이 최대 160 · 영역 1곳 (234,798)–(291,849) 58×52`처럼 뜬다. 같은 zip의 `before/`에 전 14장, `compare/`에 달라진 그림마다 `전 | 후 | 차이` 세 칸 그림과 `changes.txt`. 달라져도 빨강이 아니다. 실행은 약 5분 30초(찍기가 두 번). 비교하는 법은 `.github/shots/compare.mjs` 맨 위.
-- **점검: `main` 푸시 · PR마다 Actions의 '점검'이 `node .github/check/run.mjs`를 돌린다.** 검사는 7개(`11-file-list.mjs` · `12-js-syntax.mjs` · `13-app-open.mjs` · `14-old-projects.mjs` · `15-genre-templates.mjs` · `19-deps.mjs` · `20-order.mjs`. 19 · 20은 크롬 없이 글만 읽어 1초도 안 걸림)이고, 초록이면 실행 화면 Annotations 칸에 `파일 목록: js 43개 일치 (…)`, `JS 문법: 44개 파일 오류 0 (js/ 43 · sw.js 1)`, `앱 열기: 화면 8개 콘솔 오류 0 · 데모 곡 '새벽 네 시' 트랙 7개 불러옴 · 재생 8/8`, `예전 프로젝트: 견본 11개 모두 그대로 (…)`(+ 견본마다 한 줄), `장르 템플릿: 10종 모두 소리 남 · 넘침 0 (가장 꽉 찬 씬 4마디)`(+ 장르마다 `하우스 (드롭): RMS -11.1 dB · 피크 -0.7 dB`), `U 이름 지도: docs/DEPS.md 최신 · 이름 312개 · 파일 43개 (…)`, `순서 어김: 0곳 · 읽는 순간 읽는 자리 269곳 (이름 57개 · 파일 32개) 모두 앞 파일이 만든 뒤`가 뜬다. 점검 한 번은 약 1분 40초(앱 열기 약 45초 · 예전 프로젝트 약 12초 · 장르 템플릿 약 30초, 렌더는 장르마다 1.4~4초). 검사 더하는 법은 `.github/check/README.md`. 크롬이 필요한 검사는 `.github/check/lib/browser.mjs`(웹 서버 · 크롬 켜기 · CDP · 앱 열기)를 쓴다.
+- **점검: `main` 푸시 · PR마다 Actions의 '점검'이 `node .github/check/run.mjs`를 돌린다.** 검사는 7개(`11-file-list.mjs` · `12-js-syntax.mjs` · `13-app-open.mjs` · `14-old-projects.mjs` · `15-genre-templates.mjs` · `19-deps.mjs` · `20-order.mjs`, PR #22가 머지되면 `21-css-map.mjs`까지 8개. 19 · 20 · 21은 크롬 없이 글만 읽어 1초도 안 걸림)이고, 초록이면 실행 화면 Annotations 칸에 `파일 목록: js 43개 일치 (…)`, `JS 문법: 44개 파일 오류 0 (js/ 43 · sw.js 1)`, `앱 열기: 화면 8개 콘솔 오류 0 · 데모 곡 '새벽 네 시' 트랙 7개 불러옴 · 재생 8/8`, `예전 프로젝트: 견본 11개 모두 그대로 (…)`(+ 견본마다 한 줄), `장르 템플릿: 10종 모두 소리 남 · 넘침 0 (가장 꽉 찬 씬 4마디)`(+ 장르마다 `하우스 (드롭): RMS -11.1 dB · 피크 -0.7 dB`), `U 이름 지도: docs/DEPS.md 최신 · 이름 312개 · 파일 43개 (…)`, `순서 어김: 0곳 · 읽는 순간 읽는 자리 269곳 (이름 57개 · 파일 32개) 모두 앞 파일이 만든 뒤`가 뜬다. 점검 한 번은 약 1분 40초(앱 열기 약 45초 · 예전 프로젝트 약 12초 · 장르 템플릿 약 30초, 렌더는 장르마다 1.4~4초). 검사 더하는 법은 `.github/check/README.md`. 크롬이 필요한 검사는 `.github/check/lib/browser.mjs`(웹 서버 · 크롬 켜기 · CDP · 앱 열기)를 쓴다.
 - **저장소: `jinnsei99/ullim`(공개), 주소: https://jinnsei99.github.io/ullim/**. `main`에 들어가면 `.github/workflows/pages.yml`이 Pages에 올린다.
 - **`main` 보호 규칙(2026-11-12 확인): '점검' 초록이어야 머지, `main` 직접 푸시 · 강제 푸시 · 삭제 불가(관리자도).** 'main 최신 위여야 머지'(strict)는 꺼짐, 화면 촬영은 필수 아님. 그래서 문서만 고쳐도 PR로 간다.
 - 지난 기록: 일주일 넘은 날짜별 기록은 [HISTORY](HISTORY.md)로 옮긴다(2026-12-24에 11-10 ~ 11-17 기록 25개를 옮김).
@@ -15,8 +16,8 @@
 - 정한 것: 디자인 규칙은 토큰이 생기는 만큼 단계적으로 엄격하게 한다(`CLAUDE.md` '디자인 규칙').
 
 ## 다음 할 일
-1. 0-21 CSS 겹침 지도.
-2. (아직 안 함, 급하지 않음) `main`에서 '화면 촬영'을 손으로 돌려 지문 14개가 PR #17 · #18 때와 같은지 본다(그 뒤 Actions 크롬이 157로 올라서 달라졌을 수 있다. 다르면 새 기준으로 적는다). `main` 손 실행은 전과 후가 같은 커밋이라 전 촬영을 건너뛰고 "같은 커밋이라 비교하지 않았다"가 떠야 한다.
+1. (제품 책임자) PR #22를 보고 머지한다. 머지한 뒤 `main` 푸시 점검(검사 8개) · 배포가 초록인지 본다.
+2. 1-1 결정 재료: A · B · C 비교표. 0-16 그림과 `docs/CSS-MAP.md`를 재료로 쓴다. 알려진 문제의 "촬영하다 찾은 앱 문제" 2를 먼저 읽는다.
 
 ## 알려진 문제
 - 자동 점검은 검사가 7개(js 파일 목록 · JS 문법 · 앱 열기 · 예전 프로젝트 · 장르 템플릿 · U 이름 지도 · 순서 어김)다.
@@ -44,10 +45,15 @@
   - `main.js`의 `if (document.readyState === 'loading') … else boot()`는 `boot()`를 읽는 순간 부르는 것으로 센다(실제로는 대개 DOMContentLoaded 뒤). 더 엄격한 쪽이고, `main.js`가 맨 뒤라 지금은 영향이 없다.
   - 자기 파일이 만드는 이름은 보지 않는다. 같은 파일 안에서 맨 위에서 꺼낸 뒤 아래에서 만드는 것은 못 잡는다(IDEAS). 함수 머리의 기본값(`(a = U.x) => …`)은 읽는 순간으로 센다(더 엄격한 쪽).
   - 읽는 자리 수는 같은 줄의 같은 이름을 한 번으로 센다. 빨강 결과는 파일 · 줄 · 까닭이 같은 이름을 한 줄로 묶는다(30줄까지).
+- CSS 겹침 지도(0-21)
+  - 부품은 `lib/cssmap.mjs`의 이름표(`PARTS`)로 나눈다. 사람이 정한 것이라, 이름표를 다르게 나누면 순위도 달라진다. 특히 1위 '화면 틀'은 칸 나누기와 B · C의 머리 · 단계 · 트랙 목록을 합친 것이다.
+  - 왼쪽 클래스가 이기는 규칙이라 `.side .browser`는 화면 틀, `.v-session .sess-mix`는 세션 뷰로 센다.
+  - 이름표에 없는 새 클래스가 부품 절(예: '브라우저') 안에 있으면 '부품 모름'이 아니라 조용히 그 절의 부품으로 센다. '부품 모름'은 좁은 화면 · 터치 화면 · 화면 디자인 절에서 처음 나온 클래스만 뜬다.
+  - 화면 폭(`@media`)으로 갈리는 것, `data-step` · `data-tab` 같은 다른 표시, JS가 디자인마다 다르게 그리는 것은 세지 않는다. 선택자가 실제 화면에 걸리는지도 보지 않는다(IDEAS).
 - 화면 촬영(0-16)
   - 크롬(헤드리스) · 1배 해상도로 찍는다. 진짜 아이패드(사파리, 2배)와는 글자 모양 · 선 굵기가 다르다. "아이패드 버전"은 앱 설정으로 고른 화면이다.
   - Actions 컴퓨터에 없는 기호가 네모(□)로 찍힌다: 패드 이름 아래 작은 글자 두 개, 패드 편집기 '템포 맞춤' 옆 숫자 칸(`4□`). 진짜 기기에서는 보일 것으로 보지만 어떤 글자인지는 확인하지 못했다.
-  - 같은 커밋이면 그림이 같다(아래 기록). 하지만 Actions의 크롬 판(2026-11-17에 156.0.8078.79 → 157.0.8103.50으로 올라감. 그 뒤 지문이 전과 같은지는 아직 보지 않음)이나 구글 글꼴 파일이 바뀌면 코드가 그대로여도 그림이 바뀔 수 있다. `fingerprints.txt`에 크롬 판을 적어 둔다.
+  - 같은 커밋이면 그림이 같다(아래 기록). 하지만 Actions의 크롬 판(2026-11-17에 156.0.8078.79 → 157.0.8103.50으로 올라감. 그 뒤 지문이 전과 같은지는 아직 보지 않음)이나 구글 글꼴 파일이 바뀌면 코드가 그대로여도 그림이 바뀔 수 있다. `fingerprints.txt`에 크롬 판을 적어 둔다. 지금까지는 크롬 156 → 159로 올랐어도 14장이 그대로였다(2026-12-24).
   - 찍는 화면은 "글꼴을 이미 받은 사람이 다시 연 화면"이다. 처음 온 사람(글꼴을 아직 안 받음)의 화면은 찍지 않는다(아래 앱 문제 1).
   - 다시 실행(Re-run)하면 GitHub가 앞 시도의 Artifacts를 지운다. 지문은 앞 시도 로그에 남는다.
   - 밝은 화면(0-17)은 시스템 설정을 흉내 내서 찍는다. 앱 환경설정의 '화면 밝기 → 밝게'(`data-skin="light"`)로 고른 화면은 찍지 않는다. 색 값은 같은 토큰 벌이라 같게 보일 것으로 보지만, 그 길은 확인하지 않았다.
@@ -61,7 +67,7 @@
 - 촬영하다 찾은 앱 문제(고치지 않음, 앱 파일은 이번에 건드리지 않았다)
   1. 캔버스 글자가 웹 글꼴이 오기 전에 그려지면 대신 글꼴로 남는다. 패드 편집기 파형 눈금(2 · 3 · … 16)에서 확인했다(디자인 C 컴퓨터 · 아이패드). 글꼴이 와도 다시 그리지 않는다(IDEAS).
   2. 디자인 B · C를 처음 열면 고른 트랙은 '드럼'인데 연주 칸은 '로봇 보컬' 패드를 보여 준다(`ui-pads.js` `curTrack()`: 고른 트랙이 루프 패드가 아니면 첫 루프 패드). `ui-shell.js`의 "B·C의 패드(연주) 화면은 늘 고른 트랙을 친다"와 다르다. 화면 전체 다시 그리기(창 크기가 처음 바뀔 때 `refreshAll` → `syncPadTrack`)가 한 번 일어나야 드럼으로 맞춰진다. 그래서 창 크기를 한 번 바꾸면 화면이 달라진다. 1-1 비교표를 만들 때 알아 둔다.
-- 화면 조합이 많다: 디자인 A·B·C × 컴퓨터·아이패드 버전 + 좁은 화면. `app.css` 1,548줄에 `data-design` 선택자 약 117개, `.touch` 99개, `.narrow` 107개가 겹친다.
+- 화면 조합이 많다: 디자인 A·B·C × 컴퓨터·아이패드 버전 + 좁은 화면. 부품마다 얼마나 겹치는지는 [CSS-MAP.md](CSS-MAP.md).
 - 토큰 밖에 직접 쓴 값이 많다: 색 246개(`#…` 160 + `rgb(a)` 86), `font-size` 숫자 136개, `border-radius` 숫자 148개, `ui-*.js` 안의 색 글자 22개. 간격·글자 크기 토큰은 없다.
 - 색 토큰이 `app.css`에 다섯 벌 복사돼 있어서, 색 하나를 바꾸려면 여러 곳을 고쳐야 한다.
 - `icons/maskable-512.png`는 저장소에 있고 `manifest.webmanifest`도 쓰지만 `sw.js` `CORE`에는 없다(확인함). 영향은 작다(오프라인일 때 설치 아이콘).
@@ -75,6 +81,18 @@
 
 ## 날짜별 기록
 최근 일주일 것만 둔다. 그보다 오래된 것은 [HISTORY](HISTORY.md)로 옮긴다.
+
+### 2026-12-24 — CSS 겹침 지도 (0-21, PR #22)
+- 한 일: `main`(79b7e77)에서 `docs/css-map` 브랜치를 만들어 PR [#22](https://github.com/jinnsei99/ullim/pull/22)를 열었다. 첫 커밋은 정리(PR #21 머지 기록, 일주일 넘은 기록 25개를 글 그대로 HISTORY로). 그다음 `.github/check/lib/cssmap.mjs`(새, 세기 · 지도 글), `.github/check/21-css-map.mjs`(새 점검), `docs/CSS-MAP.md`(도구가 만든 것), `check.yml`(Artifacts에 낡은 지도를 모두)을 더했다. 앱 파일은 고치지 않았다.
+- 결정(제품 책임자 승인): 낡은 지도는 DEPS.md처럼 점검 빨강. `:not(…)`으로 뺀 것은 따로 센다. 순위는 스위치가 하나라도 붙은 선택자 수. 부품은 클래스 이름표로 나눈다(`app.css`의 큰 제목만으로는 많은 선택자가 '바탕' · '화면 디자인'에 뭉친다).
+- 확인:
+  - 이 컴퓨터(앱 안 브라우저): 선택자 1,381개가 브라우저 자신의 CSS 해석(`styleSheet.cssRules`)으로 센 수와 같다. 스위치 수(117 · 99 · 107 · 함께 77)와 세 부품(컨트롤 바 34 · 아래 칸 18 · 장치 칸 17)은 따로 만든 파이썬 셈과 같다. 색 · 크기 값만 바꾼 글은 지도가 그대로였다. 짝이 안 맞는 괄호는 오류가 난다.
+  - 초록([51584038227](https://github.com/jinnsei99/ullim/actions/runs/51584038227), 47c120a): `CSS 겹침 지도: docs/CSS-MAP.md 최신 · 선택자 1381개 중 스위치 붙음 235개 · …`. 브라우저에서 만든 파일을 커밋했는데 Actions에서 만든 것과 바이트까지 같았다.
+  - 빨강 시험 1 — 지도 없음([51584055702](https://github.com/jinnsei99/ullim/actions/runs/51584055702), 임시 브랜치): `docs/CSS-MAP.md가 없다`, 실패는 `21-css-map.mjs` 하나, Artifacts `deps-9aa4150-1`에 CSS-MAP.md.
+  - 빨강 시험 2 — 디자인 B 컨트롤 바 선택자 하나를 더함([51584060812](https://github.com/jinnsei99/ullim/actions/runs/51584060812), 임시 브랜치): 컨트롤 바 34 → 35 등 달라진 줄 10개가 뜨고, 실패는 이것 하나. 두 임시 브랜치는 지웠다(PR에 `app.css` 변경 없음).
+  - `main` '화면 촬영' 손 실행([51583481184](https://github.com/jinnsei99/ullim/actions/runs/51583481184), 79b7e77): 지문 14개가 0-17 기록과 모두 같고, "같은 커밋(79b7e77)이라 비교하지 않았다"가 떴다. 크롬은 159.0.8154.58.
+- 확인하지 못한 것: 두 지도(DEPS · CSS-MAP)가 함께 낡았을 때 Artifacts에 둘 다 올라오는 것(한 폴더를 올리는 길은 같다). '부품 모름'은 브라우저의 시험 글로만 봤다.
+- 인수인계: 다음 세션은 '다음 할 일' 1(PR #22 머지 확인) 뒤 1-1이다. CSS 선택자를 더하거나 빼면 지도를 새로 만들어 같은 PR에 넣는다. 푸시 전에 만들려면 `python -m http.server` → 앱 안 브라우저에서 `import('/.github/check/lib/cssmap.mjs')` → `renderMap(buildMap(app.css 글), { tool: '.github/check/lib/cssmap.mjs', check: '.github/check/21-css-map.mjs' })`. 아니면 빨간 실행의 Artifacts를 받는다. 새 부품은 `PARTS`에 한 줄 더한다.
 
 ### 2026-12-23 — PR #21 머지
 - 한 일: 제품 책임자 요청으로 Claude가 PR [#21](https://github.com/jinnsei99/ullim/pull/21)(0-20)을 머지 커밋으로 합쳤다(79b7e77, 2026-12-23 14:24 UTC). `ci/check-order` 브랜치는 남아 있다.

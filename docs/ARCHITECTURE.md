@@ -67,7 +67,7 @@
 | 42 | `ui-midi.js` | `midiPanel` |
 | 43 | `main.js` | `engine` `project` `setView` `openProject` `appMenu` 등. 맨 끝에서 `boot()` |
 
-정확한 "누가 만들고 누가 쓰는지" 지도는 단계 0의 의존 지도 작업에서 자동으로 만든다.
+정확한 "누가 만들고 누가 쓰는지"는 [DEPS.md](DEPS.md)에 있다(도구가 만든다, ROADMAP 0-19).
 
 ## 화면 상태
 - `U.ui`(`ui-core.js`): `view`(`session` | `arrange` | `pads`), `detail`(`clip` | `device`), `track` `slot` `clip` `scene`, `draw` `auto`(그리기·자동화 모드), `narrow` `pane`(좁은 화면에서 보이는 칸) 등.
@@ -78,7 +78,7 @@
 - **화면 버전** (`gestures.js`): prefs `uiMode` = `auto` | `desktop` | `touch` → `U.isTouch` → `html.touch`. 자동이면 `(any-pointer: coarse)`이거나 iOS일 때 아이패드 버전.
 - **좁은 화면** (`main.js` `checkNarrow()`): 창 폭이 860px 미만(컴퓨터 버전을 직접 골랐으면 600px 미만)이면 `body.narrow`. 이때는 디자인과 상관없이 아래 탭으로 한 칸씩 본다.
 - A의 오른쪽 '고른 트랙' 칸은 직접 정하기 전에는 컴퓨터 버전이면서 폭 1360px 이상일 때만 열린다(`ui-shell.js` `inspOn`).
-- `app.css`에서 세 스위치가 겹치는 정도: `data-design` 선택자 약 117개(B가 가장 많음), `.touch` 99개, `.narrow` 107개.
+- `app.css`에서 세 스위치가 겹치는 정도는 부품마다 [CSS-MAP.md](CSS-MAP.md)에 있다(도구가 만든다, ROADMAP 0-21).
 
 ## 디자인 토큰 현황 (`app.css`)
 - 있는 토큰: 색(`--bg` `--panel` `--panel-2` `--panel-3` `--sunk` `--line` `--line-2` `--fg` `--fg-2` `--fg-3` `--accent` `--accent-fg` `--play` `--rec` `--cue` `--solo` `--auto` `--sel` `--grid` `--grid-strong` `--scale-row` `--key-white` `--key-black` `--meter-1~3`), `--shadow`, 글꼴(`--font-ui` `--font-kr` `--font-mono` `--font-logo`), 레이아웃 크기(`--ctrl-h` `--split-h` `--status-h` `--browser-w` `--detail-h` `--col` `--mcol` `--drop-col`), 모서리 `--r`(디자인마다 다름: A 2px, B 10px).
@@ -207,6 +207,7 @@
   - `15-genre-templates.mjs`는 페이지 안에서 `U.genreProject(id)` → 가장 꽉 찬 씬 → `U.renderOffline(p, {from: 0, to: 4마디, scene, sampleRate: 44100, tail: 2})`(내보내기 창 '세션 씬 하나'와 같은 길)을 돌리고, 4마디 RMS와 끝 여운까지의 피크를 0~1 값으로 돌려준다(무한대는 CDP로 그대로 못 나와서 dB 계산은 Node에서). 기준 RMS는 파일 맨 위 `REF_RMS`에 있다. 템플릿 렌더는 같은 크롬에서 두 번 돌려도 0.1 dB까지 같다.
   - `19-deps.mjs`(U 이름 지도, ROADMAP 0-19)는 크롬 없이 글만 읽는다. `.github/check/lib/unames.mjs`가 JS를 낱말로 나눠(주석 · 문자열 · 정규식은 건너뛰고 템플릿의 `${ … }` 안은 읽음) `U.이름 =` · `Object.assign(U, { … })`(만듦)과 `U.이름` · `const { … } = U`(씀)를 찾고, `docs/DEPS.md` 글을 만든다. 이 파일은 Node 기능을 쓰지 않아서 브라우저에서도 `import`해 돌릴 수 있다(이 컴퓨터에서는 `python -m http.server`로 띄운 뒤 앱 안 브라우저에서).
   - `20-order.mjs`(순서 어김, ROADMAP 0-20)도 같은 `unames.mjs`를 쓴다. `whenRead`가 낱말마다 "파일이 읽히는 순간 실행되는 자리인가"를 가르고, `scanSource`가 만듦 · 씀마다 `now`로 붙인다. 함수 몸통(`function` · 화살표 · 메서드 · 클래스 몸통)의 안은 나중이고, 그 밖과 바로 부르는 함수 · 배열을 그 자리에서 도는 함수(`forEach` · `map` …)에 넘긴 함수 · 같은 파일에서 읽는 순간 부르는 이름 붙은 함수의 안은 읽는 순간이다. `findOrder`가 읽는 순간 읽는 이름마다, script 순서로 앞 파일이 그 이름을 읽는 순간 만들었는지 본다(자기 파일이 만드는 이름은 보지 않는다). `DEPS.md` 글은 `now`를 쓰지 않아 0-20 전과 같다.
+  - `21-css-map.mjs`(CSS 겹침 지도, ROADMAP 0-21)는 `app.css` 글만 읽는다. `.github/check/lib/cssmap.mjs`가 선택자를 하나씩 뽑아(`selectors`) 부품으로 나누고(`buildMap`, 맨 위 이름표 `PARTS` · `SECTIONS`) `docs/CSS-MAP.md` 글을 만든다(`renderMap`). `unames.mjs`처럼 Node 기능을 쓰지 않아 앱 안 브라우저에서 미리 돌릴 수 있다. 새 부품의 클래스를 만들면 `PARTS`에 더한다(안 더하면 `app.css`에서 처음 나온 큰 제목의 부품으로 보고, 그것도 없으면 '부품 모름').
 - 화면 촬영(ROADMAP 0-16 · 0-17 · 0-18): `.github/workflows/shots.yml`(이름 '화면 촬영')이 PR마다 · 손으로 실행할 때 `node .github/shots/shoot.mjs`를 돌리고, `_shots/`의 그림 14장(화면 7개 `SCREENS` × 밝기 2개 `SCHEMES`, 이름 끝이 `-dark.png` · `-light.png`)과 `fingerprints.txt`(그림마다 sha256 앞 12자 · 크롬 판)를 실행 화면 Artifacts(`screens-커밋 7자-시도 번호`)에 올린다. PR에서는 합친 커밋이 아니라 PR의 마지막 커밋을 찍는다. 점검이 아니어서 `run.mjs`가 돌리지 않는다. 크롬 부분은 `lib/browser.mjs`를 쓰고, `launchChrome(옵션)`으로 그림을 매번 같게 그리는 크롬 옵션(`--disable-gpu` · `--disable-skia-runtime-opts` · `--force-color-profile=srgb` · `--disable-partial-raster`)을 더 넘긴다(점검은 넘기지 않는다).
   - 밝기: CDP로 시스템 설정(`prefers-color-scheme: dark` · `light`)을 흉내 낸다. 앱의 '화면 밝기'(`ullim:prefs:v1`의 `skin`)는 넣지 않아 기본값 'auto'이고, `app.css`의 `@media (prefers-color-scheme: light)` 토큰 벌이 밝은 화면을 만든다. 열린 화면의 `color-scheme`이 바란 밝기가 아니면 빨강. 어두운 7장을 먼저 0-16과 같은 순서로 찍어서, 어두운 그림은 0-16과 파일까지 같다(이름만 다름).
   - 매번 같게: CDP로 밝기 · 움직임 줄이기(`app.css` 맨 끝 규칙이 애니메이션 · 전환을 끔)를 흉내 내고, 재생하지 않고, 오디오 `running` · 글꼴 4종 불러옴 · 창(`.dlg-back`) · 알림(`.toast`) 없음이 될 때까지 기다린다. 같은 저장 공간에서 한 번 열어 글꼴을 받아 둔 뒤 다시 불러온 화면을 찍는다(캔버스 글자는 처음 그릴 때의 글꼴로 남기 때문). 찍기 직전에 `requestAnimationFrame`을 막아 매 프레임 그리기(`ui-core.js` loop)를 멈추고 포커스 · 글자 커서를 없앤다. 앱을 다시 그리게 하는 방법(`U.inval('all')` · resize 사건)은 디자인 B · C의 연주 칸 트랙을 바꿔서 쓰지 않는다.
